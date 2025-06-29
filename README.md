@@ -1,26 +1,96 @@
-# Car Web App (FastAPI + PostgreSQL + Docker Compose)
+# 📦 car-webapp — ระบบจัดการข้อมูลรถยนต์
 
-This project is a car catalog web application using:
+โปรเจกต์นี้เป็นเว็บแอปพลิเคชันสำหรับแสดงรายการรถยนต์ พร้อมสามารถเพิ่มข้อมูลรถยนต์ใหม่ และแสดงข้อมูลนักศึกษา
 
-- Docker Compose
-- FastAPI (backend)
-- React (frontend)
-- PostgreSQL (database)
+## 📌 คุณสมบัติ
 
-## Features
-
-- Add car with brand, model, year, and image
-- View car list in catalog format
-- Store and retrieve data using PostgreSQL
-- Dockerized for easy deployment
+- ✅ หน้าแสดงข้อมูลนักศึกษา (Profile)
+- ✅ หน้ารายการรถยนต์ (Car Catalog)
+- ✅ เพิ่มข้อมูลรถใหม่ พร้อมอัปโหลดรูป
+- ✅ ใช้ React (frontend) + FastAPI + PostgreSQL (backend)
+- ✅ รันได้ทั้งแบบ Docker และแบบ local
 
 ---
 
-## How to Run (in Localhost)
+## 🚀 วิธีติดตั้งและใช้งาน
 
-> Prerequisites**: Docker & Docker Compose installed
+### วิธีที่ 1: ✅ รันด้วย Docker (แนะนำ)
 
-### 1. Clone the repository
+> สำหรับผู้ใช้งานที่ต้องการเปิดระบบได้ทันที
+
 ```bash
+# Clone โปรเจกต์
 git clone https://github.com/ARRUKlib/car-webapp.git
 cd car-webapp
+
+# สั่ง build และ run ระบบทั้งหมด
+sudo docker-compose up --build
+```
+
+🟢 เมื่อรันเสร็จแล้ว เปิดเบราว์เซอร์ไปที่:
+- Frontend: [http://localhost:3000](http://localhost:3000)
+- Backend API: [http://localhost:8000/cars](http://localhost:8000/cars)
+
+---
+
+### วิธีที่ 2: 🛠 รันแบบไม่ใช้ Docker
+
+#### 1) รัน Backend (FastAPI)
+
+```bash
+cd backend
+python3 -m venv venv
+source venv/bin/activate       # (Windows ใช้ venv\Scripts\activate)
+pip install -r requirements.txt
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+#### 2) รัน Frontend (React)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+> จากนั้นเปิด [http://localhost:3000](http://localhost:3000)
+
+---
+
+## 🖼 ตัวอย่างหน้าจอ
+
+### หน้าโปรไฟล์นักศึกษา
+แสดงข้อมูลและรูปภาพของนักศึกษา พร้อมปุ่มไปยัง Car Catalog
+
+### หน้า Car Catalog
+- ดูรายการรถทั้งหมด
+- เพิ่มข้อมูลรถใหม่ (Brand, Model, Year และรูป)
+
+---
+
+## 📁 โครงสร้างโปรเจกต์
+
+```
+car-webapp/
+├── backend/           # FastAPI backend + static images
+├── frontend/          # React (Vite)
+│   └── public/        # รูปภาพหน้าโปรไฟล์
+├── docker-compose.yml
+└── README.md
+```
+
+---
+
+## 👨‍💻 ผู้พัฒนา
+
+| ชื่อ                      | รหัสนักศึกษา |
+|---------------------------|---------------|
+| Apichaya Sukcharoen       | 67130388      |
+| อารักษ์ ลิบน้อย           | 66130503      |
+
+---
+
+## 📎 หมายเหตุ
+
+- โฟลเดอร์ `frontend/public/` เก็บรูปนักศึกษา
+- โฟลเดอร์ `backend/static/` เก็บรูปภาพรถยนต์
