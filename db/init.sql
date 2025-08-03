@@ -1,19 +1,13 @@
-DROP TABLE IF EXISTS cars;
-
-CREATE TABLE cars (
+CREATE TABLE IF NOT EXISTS reference (
   id SERIAL PRIMARY KEY,
-  brand TEXT,
-  model TEXT,
-  release_year TEXT,
-  image_url TEXT
+  title TEXT NOT NULL,
+  url TEXT,
+  pdf_link TEXT
 );
 
-
-INSERT INTO cars (brand, model, release_year, image_url)
-VALUES ('Toyota', 'Corolla', 2019, '/static/toyota-corolla-2019.jpg');
-
-INSERT INTO cars (brand, model, release_year, image_url)
-VALUES ('Honda', 'Civic', 2020, '/static/Honda-Civic-2020.jpg');
-
-INSERT INTO cars (brand, model, release_year, image_url)
-VALUES ('Ford', 'Focus', 2018, '/static/Ford-Focus-2018.jpg');
+INSERT INTO reference (title, url, pdf_link) VALUES
+(
+  'Classification and Detection of Corn Leaf Disease using ResNet 18 Transfer Learning Model',
+  'https://ieeexplore.ieee.org/document/10192642',
+  'https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10192642'
+);

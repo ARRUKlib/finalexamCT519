@@ -1,20 +1,20 @@
-# 📦 car-webapp — ระบบจัดการข้อมูลรถยนต์
+# car-webapp — ระบบจัดการข้อมูลรถยนต์
 
 โปรเจกต์นี้เป็นเว็บแอปพลิเคชันสำหรับแสดงรายการรถยนต์ พร้อมสามารถเพิ่มข้อมูลรถยนต์ใหม่ และแสดงข้อมูลนักศึกษา
 
-## 📌 คุณสมบัติ
+## คุณสมบัติ
 
-- ✅ หน้าแสดงข้อมูลนักศึกษา (Profile)
-- ✅ หน้ารายการรถยนต์ (Car Catalog)
-- ✅ เพิ่มข้อมูลรถใหม่ พร้อมอัปโหลดรูป
-- ✅ ใช้ React (frontend) + FastAPI + PostgreSQL (backend)
-- ✅ รันได้ทั้งแบบ Docker และแบบ local
+- หน้าแสดงข้อมูลนักศึกษา (Profile)
+- หน้ารายการรถยนต์ (Car Catalog)
+- เพิ่มข้อมูลรถใหม่ พร้อมอัปโหลดรูป
+- ใช้ React (frontend) + FastAPI + PostgreSQL (backend)
+- รันได้ทั้งแบบ Docker และแบบ local
 
 ---
 
-## 🚀 วิธีติดตั้งและใช้งาน
+## วิธีติดตั้งและใช้งาน
 
-### วิธีที่ 1: ✅ รันด้วย Docker (แนะนำ)
+### วิธีที่ 1: รันด้วย Docker
 
 > สำหรับผู้ใช้งานที่ต้องการเปิดระบบได้ทันที
 
@@ -24,40 +24,16 @@ git clone https://github.com/ARRUKlib/car-webapp.git
 cd car-webapp
 
 # สั่ง build และ run ระบบทั้งหมด
-sudo docker-compose up --build
+sudo docker compose up --build
 ```
 
-🟢 เมื่อรันเสร็จแล้ว เปิดเบราว์เซอร์ไปที่:
-- Frontend: [http://localhost:3000](http://localhost:3000)
+เมื่อรันเสร็จแล้ว เปิดเบราว์เซอร์ไปที่:
+- Frontend: [http://localhost](http://localhost)
 - Backend API: [http://localhost:8000/cars](http://localhost:8000/cars)
 
 ---
 
-### วิธีที่ 2: 🛠 รันแบบไม่ใช้ Docker
-
-#### 1) รัน Backend (FastAPI)
-
-```bash
-cd backend
-python3 -m venv venv
-source venv/bin/activate       # (Windows ใช้ venv\Scripts\activate)
-pip install -r requirements.txt
-uvicorn main:app --host 0.0.0.0 --port 8000 --reload
-```
-
-#### 2) รัน Frontend (React)
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-> จากนั้นเปิด [http://localhost:3000](http://localhost:3000)
-
----
-
-## 🖼 ตัวอย่างหน้าจอ
+## ตัวอย่างหน้าจอ
 
 ### หน้าโปรไฟล์นักศึกษา
 แสดงข้อมูลและรูปภาพของนักศึกษา พร้อมปุ่มไปยัง Car Catalog
@@ -68,7 +44,7 @@ npm run dev
 
 ---
 
-## 📁 โครงสร้างโปรเจกต์
+## โครงสร้างโปรเจกต์
 
 ```
 car-webapp/
@@ -81,16 +57,16 @@ car-webapp/
 
 ---
 
-## 👨‍💻 ผู้พัฒนา
+## ผู้พัฒนา
 
 | ชื่อ                      | รหัสนักศึกษา |
 |---------------------------|---------------|
 | Apichaya Sukcharoen       | 67130388      |
-| Arruk Libnoy          | 66130503      |
+| Arruk Libnoy           | 66130503      |
 
 ---
 
-## 📎 หมายเหตุ
+## หมายเหตุ
 
 - โฟลเดอร์ `frontend/public/` เก็บรูปนักศึกษา
 - โฟลเดอร์ `backend/static/` เก็บรูปภาพรถยนต์

@@ -3,8 +3,10 @@ __pycache__/
 *.pyc
 *.pyo
 
-# FastAPI static uploads
-backend/static/*
+# FastAPI static uploads (อนุญาตให้ include ไฟล์ภาพ)
+# ignore static ทั้งหมด ยกเว้น folder และไฟล์ที่อยู่ภายใน
+!backend/static/
+!backend/static/**
 
 # Node modules
 frontend/node_modules/

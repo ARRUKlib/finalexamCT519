@@ -4,20 +4,6 @@ import './App.css';
 function ProfilePage() {
   return (
     <div className="App" style={{ padding: '30px' }}>
-      {/* ข้อมูลคนที่ 1 */}
-      <div className="card" style={cardStyle}>
-        <h1>Apichaya Sukcharoen</h1>
-        <h2>รหัสนักศึกษา: 67130388</h2>
-        <img
-          src="/myphoto.jpg"
-          alt="Apichaya Sukcharoen"
-          style={imageStyle}
-        />
-      </div>
-
-      <br />
-
-      {/* ข้อมูลคนที่ 2 */}
       <div className="card" style={cardStyle}>
         <h1>ชื่อ: อารักษ์ ลิบน้อย</h1>
         <h2>รหัสนักศึกษา: 66130503</h2>
@@ -26,13 +12,19 @@ function ProfilePage() {
           alt="รูปนักศึกษา"
           style={imageStyle}
         />
+
+        {/* ปุ่ม GitHub ตรงกลาง */}
+        <div style={{ marginTop: "30px", textAlign: "center" }}>
+          <a
+            href="https://github.com/ARRUKlib/FinalExam.git"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={buttonStyle}
+          >
+            🔗 ดู Source Code บน GitHub
+          </a>
+        </div>
       </div>
-
-      <br />
-
-      <a href="/cars">
-        <button style={buttonStyle}>ไปยังหน้า Car Catalog</button>
-      </a>
     </div>
   );
 }
@@ -55,8 +47,13 @@ const imageStyle = {
 };
 
 const buttonStyle = {
-  marginTop: '30px',
-  padding: '10px 20px',
+  display: 'inline-block',
+  padding: '12px 20px',
+  backgroundColor: '#24292e',
+  color: 'white',
+  border: 'none',
+  borderRadius: '6px',
+  textDecoration: 'none',
   fontSize: '16px',
 };
 

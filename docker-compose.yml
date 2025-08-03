@@ -8,7 +8,7 @@ services:
       - ./backend/static:/app/static
     environment:
       POSTGRES_HOST: db
-      POSTGRES_DB: car_db
+      POSTGRES_DB: finalexam_db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     depends_on:
@@ -20,13 +20,13 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: car_db
+      POSTGRES_DB: finalexam_db
     volumes:
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
 
   frontend:
     build: ./frontend
     ports:
-      - "3000:3000"
+      - "80:3000"
     stdin_open: true
     tty: true

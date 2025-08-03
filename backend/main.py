@@ -1,16 +1,13 @@
-from fastapi import Form, File, UploadFile
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+from typing import List
 import psycopg2
 import os
-import uuid
-import shutil
 
 app = FastAPI()
 
-# CORS ให้ frontend เรียก backend ได้
+# ✅ Enable CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -19,79 +16,65 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Serve static files เช่น /static/toyota-corolla-2019.jpg
-app.mount("/static", StaticFiles(directory="static"), name="static")
-
-# เชื่อมต่อ PostgreSQL
-DB_HOST = os.getenv("POSTGRES_HOST", "db")
-DB_PORT = os.getenv("POSTGRES_PORT", "5432")
-DB_NAME = os.getenv("POSTGRES_DB", "car_db")
-DB_USER = os.getenv("POSTGRES_USER", "car_user")
-DB_PASS = os.getenv("POSTGRES_PASSWORD", "car_pass")
-
-def get_connection():
+# ✅ ฟังก์ชันเชื่อมต่อฐานข้อมูลใหม่ทุกครั้ง
+def get_db_connection():
     return psycopg2.connect(
-        host=DB_HOST,
-        port=DB_PORT,
-        dbname=DB_NAME,
-        user=DB_USER,
-        password=DB_PASS
+        host=os.getenv("POSTGRES_HOST", "localhost"),
+        database=os.getenv("POSTGRES_DB", "finalexam_db"),
+        user=os.getenv("POSTGRES_USER", "postgres"),
+        password=os.getenv("POSTGRES_PASSWORD", "postgres")
     )
 
-@app.get("/cars")
-def read_cars():
-    conn = get_connection()
-    cur = conn.cursor()
-    cur.execute("SELECT id, brand, model, release_year, image_url FROM cars")
-    rows = cur.fetchall()
-    cur.close()
+# ✅ Pydantic Model
+class Reference(BaseModel):
+    id: int = None
+    title: str
+    url: str = None
+    pdf_link: str = None
+
+# ✅ GET - ดึงข้อมูลทั้งหมด
+@app.get("/api/reference", response_model=List[Reference])
+def get_references():
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM reference")
+    rows = cursor.fetchall()
     conn.close()
+    return [Reference(id=row[0], title=row[1], url=row[2], pdf_link=row[3]) for row in rows]
 
-    # สร้าง dict ให้ frontend ใช้
-    cars = [
-        {
-            "id": row[0],
-            "brand": row[1],
-            "model": row[2],
-            "release_year": row[3],
-            "image_url": f"http://localhost:8000{row[4]}"
-        }
-        for row in rows
-    ]
-    return cars
-
-@app.post("/cars")
-def add_car(
-    brand: str = Form(...),
-    model: str = Form(...),
-    release_year: str = Form(...),
-    image_file: UploadFile = File(...)
-):
-    # Save uploaded image to /static
-    file_ext = os.path.splitext(image_file.filename)[1]
-    unique_name = f"{uuid.uuid4().hex}{file_ext}"
-    save_path = os.path.join("static", unique_name)
-    
-    with open(save_path, "wb") as buffer:
-        shutil.copyfileobj(image_file.file, buffer)
-
-    # Store data in DB
-    image_url = f"/static/{unique_name}"
-    conn = get_connection()
-    cur = conn.cursor()
-    cur.execute(
-        "INSERT INTO cars (brand, model, release_year, image_url) VALUES (%s, %s, %s, %s) RETURNING id",
-        (brand, model, release_year, image_url)
+# ✅ POST - เพิ่มรายการอ้างอิงใหม่
+@app.post("/api/reference", response_model=Reference)
+def add_reference(ref: Reference):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "INSERT INTO reference (title, url, pdf_link) VALUES (%s, %s, %s) RETURNING id",
+        (ref.title, ref.url, ref.pdf_link)
     )
-    car_id = cur.fetchone()[0]
+    ref.id = cursor.fetchone()[0]
     conn.commit()
-    cur.close()
     conn.close()
+    return ref
 
-    return {
-        "id": car_id,
-        "brand": brand,
-        "model": model,
-        "release_year": release_year,
-        "image_url": f"http://localhost:8000{image_url}"
-    }
+# ✅ DELETE - ลบรายการอ้างอิง
+@app.delete("/api/reference/{ref_id}")
+def delete_reference(ref_id: int):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM reference WHERE id = %s", (ref_id,))
+    conn.commit()
+    conn.close()
+    return {"message": "Deleted successfully"}
+
+# ✅ PUT - แก้ไขรายการอ้างอิง
+@app.put("/api/reference/{ref_id}", response_model=Reference)
+def update_reference(ref_id: int, updated_ref: Reference):
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "UPDATE reference SET title = %s, url = %s, pdf_link = %s WHERE id = %s",
+        (updated_ref.title, updated_ref.url, updated_ref.pdf_link, ref_id)
+    )
+    conn.commit()
+    conn.close()
+    return {**updated_ref.dict(), "id": ref_id}
